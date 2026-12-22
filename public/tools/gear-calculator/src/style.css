@@ -63,7 +63,7 @@ main{padding:32px 24px 48px}
 .dd-list li[aria-selected=true]{color:var(--bright);box-shadow:inset 3px 0 0 var(--bright)}
 @media print{.dd-list{display:none}}
 
-/* Embedded in another site (?embed): transparent background, no page padding, no feedback line (the host page has its own). */
+/* Embedded in another site (?embed): transparent background, full width, no page padding, no feedback line (the host page has its own). */
 html.embed{background:transparent}
-.embed main{padding:0 0 20px}
+.embed main{max-width:none;padding:0 0 20px}
 .embed .feedback{display:none}
