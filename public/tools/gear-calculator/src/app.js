@@ -12,7 +12,7 @@ const speed=(r,c)=>speedFor(circ,r,c,cad,unit);
 function chart(){
  const rs=[...T.rings.v].sort((a,b)=>b-a),cs=[...T.cogs.v].sort((a,b)=>b-a);
  const rb=cmp?[...T.ringsB.v].sort((a,b)=>b-a):[],cb=cmp?[...T.cogsB.v].sort((a,b)=>b-a):[];
- const W=Math.max(760,$('chart').parentNode.clientWidth),H=100+Math.max(rs.length,rb.length)*76;
+ const W=Math.max(760,$('chart').parentNode.clientWidth),rowY=i=>116+i*96,base=rowY(Math.max(rs.length,rb.length)-1)+(cmp?66:56),H=base+62;
  const view=['line','flat'].includes(location.hash.slice(1))?location.hash.slice(1):'columns';
  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const seg=document.querySelector('.seg'),cur=seg.querySelector('[aria-current]'),ind=seg.firstElementChild;
@@ -22,29 +22,34 @@ function chart(){
  const pct=(R,C)=>totalRange(circ,R,C)+'%';
  $('range').textContent='Total range: '+(cmp?`A ${pct(rs,cs)}, B ${pct(rb,cb)}`:pct(rs,cs));
  $('setup').textContent=`Setup A: rings ${rs.join(', ')}; cogs ${[...cs].reverse().join(', ')}. `+(cmp?`Setup B: rings ${rb.join(', ')}; cogs ${[...cb].reverse().join(', ')}. `:'')+`Tire ${circ} mm, cadence ${cad} rpm.`;
- if(cmp)$('note').textContent+=' Setup B is drawn as outlines or dashed lines.';
+ if(cmp)$('note').textContent+=view==='flat'?' Setup B is drawn in teal.':' Setup B is drawn as outlines or dashed lines.';
  if(view!=='flat')return graph(view,rs,cs,rb,cb);
  const all=[...rs.flatMap(r=>cs.map(c=>inches(r,c))),...rb.flatMap(r=>cb.map(c=>inches(r,c)))];
  const lo=Math.min(18,...all.map(g=>g*.9)),hi=Math.max(115,...all.map(g=>g*1.08));
- const x=g=>30+(W-60)*Math.log(g/lo)/Math.log(hi/lo);
+ const x=g=>110+(W-140)*Math.log(g/lo)/Math.log(hi/lo);
  const text=(a,b,s,extra='')=>`<text x="${a}" y="${b}" text-anchor="middle" ${extra}>${s}</text>`;
  const tick=(a,y,h)=>`<path d="M${a} ${y}v${h}" stroke="var(--mute)"/>`;
- let s=text(52,16,'Gear inches');
+ // Dashed line from the gear inch scale to the speed scale. B starts half a dash cycle later, so matching A and B gears both show.
+ const guide=(a,stroke,offset=0)=>`<path d="M${a} 22V${base}" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="4 4" stroke-dashoffset="${offset}"/>`;
+ const cog=(a,y,c,stroke)=>`<rect x="${a-13}" y="${y-20}" width="26" height="40" fill="transparent"/><circle cx="${a}" cy="${y}" r="12" fill="var(--panel)" stroke="${stroke}" stroke-width="2"/>`+text(a,y+4,c);
+ // Guides go first so every label sits on top of them.
+ let s=rs.map((r,i)=>cs.map(c=>guide(x(inches(r,c)),col[i])).join('')).join('')+rb.map(r=>cb.map(c=>guide(x(inches(r,c)),'var(--cmp)',4)).join('')).join('');
+ s+=text(52,16,'Gear inches');
  for(let g=Math.ceil(lo/2)*2;g<=hi;g+=2){const major=g%10===0;s+=tick(x(g),22,major?12:6);if(major)s+=text(x(g),48,g)}
- rs.forEach((r,i)=>{const y=100+i*76;
+ rs.forEach((r,i)=>{const y=rowY(i);
   s+=`<path d="M10 ${y}H${W-10}" stroke="${col[i]}"/>`+text(46,y-24,r+'t ring',`style="fill:${lab[i]}"`);
   cs.forEach((c,j)=>{const g=inches(r,c),a=x(g);
-   s+=`<g class="m" tabindex="0" data-r="${r}" data-c="${c}" aria-label="${r} by ${c}, ${g.toFixed(1)} gear inches"><path d="M${a-13} ${y-18}h26L${a} ${y}z" fill="${col[i]}"/>${text(a,y-22,c)}</g>`;
-   if(j&&!cmp)s+=text((a+x(inches(r,cs[j-1])))/2,y+18,stepPercent(cs[j-1],c)+'%','style="fill:var(--mute)"')});
+   s+=`<g class="m" tabindex="0" data-r="${r}" data-c="${c}" aria-label="${r} by ${c}, ${g.toFixed(1)} gear inches">${cog(a,y-26,c,col[i])}</g>`;
+   if(j&&!cmp)s+=text((a+x(inches(r,cs[j-1])))/2,y+24,stepPercent(cs[j-1],c)+'%','style="fill:var(--mute)"')});
  });
- rb.forEach((r,i)=>{const y=100+i*76;s+=text(46,y+44,'B '+r+'t ring','style="fill:#3cc4ad"');cb.forEach(c=>{const a=x(inches(r,c));s+=`<g class="m" tabindex="0" data-r="${r}" data-c="${c}" aria-label="B ${r} by ${c}"><path d="M${a-13} ${y+18}h26L${a} ${y}z" fill="transparent" stroke="var(--cmp)" stroke-width="1.5"/>${text(a,y+32,c)}</g>`})});
- const k=inches(1,1),sp=speed(1,1),base=H-34;
+ rb.forEach((r,i)=>{const y=rowY(i);s+=text(46,y+28,'B '+r+'t ring','style="fill:#3cc4ad"');cb.forEach(c=>{const a=x(inches(r,c));s+=`<g class="m" tabindex="0" data-r="${r}" data-c="${c}" aria-label="B ${r} by ${c}">${cog(a,y+24,c,'var(--cmp)')}</g>`})});
+ const k=inches(1,1),sp=speed(1,1);
  const step=unit==='mph'?1:2;
  for(let v=step;v/sp*k<=hi;v+=step){const g=v/sp*k;if(g<lo)continue;const major=v%(step*5)===0;s+=tick(x(g),base-(major?12:6),major?12:6);if(major)s+=text(x(g),base+15,v)}
  s+=text(30,base+15,unit);
  const cap=derailleurCapacity(rs,cs);
- s+=text(W/2,H-4,`Derailleur capacity needed ${cap}t`);
- const el=$('chart');el.setAttribute('width',W);el.setAttribute('height',H);el.innerHTML=s;
+ s+=text(W/2,H-20,`Derailleur capacity needed ${cap}t`);
+ const el=$('chart');el.setAttribute('width',W);el.setAttribute('height',H);el.innerHTML=`<g class="flat">${s}</g>`;
  $('pop').hidden=true;
 }
 

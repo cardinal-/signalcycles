@@ -25,8 +25,9 @@ nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .seg.anim i{transition:transform .22s ease,width .22s ease}
 .seg a{position:relative;padding:6px 16px;color:var(--bright);text-transform:uppercase;letter-spacing:.08em;font-size:12px;text-decoration:none;transition:color .22s}
 nav button{font:inherit;cursor:pointer;background:var(--ctl);color:var(--bright);border:0;border-radius:0;padding:10px 16px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
-#chart text:not([style*="#"]){fill-opacity:.5}
 #chart path[stroke="var(--mute)"]{stroke-opacity:.5}
+/* Chart view: a background-colored outline keeps numbers readable where a dashed line passes behind them. */
+.flat text{paint-order:stroke;stroke:var(--panel);stroke-width:6px;stroke-linejoin:round}
 .scroll{scrollbar-color:#404b66 #1b212f}
 .scroll::-webkit-scrollbar{height:10px}.scroll::-webkit-scrollbar-track{background:#1b212f}.scroll::-webkit-scrollbar-thumb{background:#404b66;border-radius:0}
 #setup{display:none}
