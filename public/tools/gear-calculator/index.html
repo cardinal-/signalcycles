@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bicycle gear calculator</title>
+<meta name="description" content="A bicycle gearing calculator. Drag numbered circles to change chainrings and cassette cogs, then hover a gear to see its gear inches and speed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,600&display=swap">
+<link rel="stylesheet" href="src/style.css">
+<script>if(/[?&]embed\b/.test(location.search))document.documentElement.classList.add('embed')</script>
+</head>
+<body>
+<main>
+<h1>Bicycle gear calculator</h1>
+<nav aria-label="View"><div class="seg"><i></i><a href="#columns">Columns</a><a href="#line">Line</a><a href="#flat">Chart</a></div><button id="cmp" aria-pressed="false">Compare</button></nav>
+<p id="setup"></p>
+<p id="range"></p>
+<p id="note"></p>
+<div class="scroll"><svg id="chart" role="group" aria-label="Gear chart"></svg></div>
+<h2 class="a-label">Chainrings</h2><div class="scroll"><div class="track" id="rings"></div></div>
+<h2 class="a-label">Cassette cogs</h2><div class="scroll"><div class="track" id="cogs"></div></div>
+<div id="b" hidden><h2>Setup B chainrings</h2><div class="scroll"><div class="track" id="ringsB"></div></div>
+<h2>Setup B cogs</h2><div class="scroll"><div class="track" id="cogsB"></div></div></div>
+<div id="tip" hidden></div>
+<div class="controls">
+<div class="field"><span id="wheel-l">Wheel size</span><select id="wheel"></select></div>
+<label><span>Tire width <output id="widthv"></output></span><input id="width" type="range" min="20" max="127" value="45"></label>
+<label>Circumference (mm) <input id="circ" type="number" min="800" max="3200" value="2234"></label>
+<label><span>Cadence <output id="cadv">90</output> rpm</span><input id="cad" type="range" min="60" max="120" value="90"></label>
+<div class="field"><span id="unit-l">Speed units</span><select id="unit"><option>mph</option><option>km/h</option></select></div>
+</div>
+<p class="feedback">Have a feature request or found a bug? <a href="https://github.com/biketools/gear-calculator/issues/new/choose" target="_blank" rel="noopener">Open an issue on GitHub</a>.</p>
+</main>
+<div id="pop" role="tooltip" hidden></div>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
