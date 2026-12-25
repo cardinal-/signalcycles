@@ -18,24 +18,21 @@ p{color:var(--mute);margin:6px 0}
 .controls{display:flex;flex-wrap:wrap;gap:20px;margin-top:18px}
 label,.field{display:grid;gap:4px}
 select,input{font:inherit;color:var(--bright);background:var(--deep);border:1px solid var(--line);border-radius:0;padding:5px}
-input[type=range]{padding:0;width:200px;accent-color:var(--a)}
-nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.seg{position:relative;display:flex;background:var(--ctl);border-radius:0;padding:4px}
-.seg i{position:absolute;top:4px;bottom:4px;left:0;border-radius:0;background:var(--bright)}
-.seg.anim i{transition:transform .22s ease,width .22s ease}
-.seg a{position:relative;padding:6px 16px;color:var(--bright);text-transform:uppercase;letter-spacing:.08em;font-size:12px;text-decoration:none;transition:color .22s}
-nav button{font:inherit;cursor:pointer;background:var(--ctl);color:var(--bright);border:0;border-radius:0;padding:10px 16px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
-#chart path[stroke="var(--mute)"]{stroke-opacity:.5}
-/* Chart view: a background-colored outline keeps numbers readable where a dashed line passes behind them. */
-.flat text{paint-order:stroke;stroke:var(--panel);stroke-width:6px;stroke-linejoin:round}
+/* Sliders: gray track, blue up to the thumb (--p is set in app.js). */
+input[type=range]{-webkit-appearance:none;appearance:none;width:200px;height:20px;padding:0;border:0;background:linear-gradient(90deg,var(--a) var(--p,50%),#556385 var(--p,50%)) center/100% 6px no-repeat;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--a)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--a)}
+input[type=range]::-moz-range-track{background:none}
+input[type=range]:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.bar button{font:inherit;cursor:pointer;background:var(--ctl);color:var(--bright);border:0;border-radius:0;padding:10px 16px;text-transform:uppercase;letter-spacing:.08em;font-size:12px}
 .scroll{scrollbar-color:#404b66 #1b212f}
 .scroll::-webkit-scrollbar{height:10px}.scroll::-webkit-scrollbar-track{background:#1b212f}.scroll::-webkit-scrollbar-thumb{background:#404b66;border-radius:0}
 #setup{display:none}
-@media print{nav,.controls,#b,h2,#tip,#pop,.scroll:has(.track){display:none!important}#setup{display:block}html,body{background:transparent}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#chart{width:100%;height:auto}.scroll{overflow:visible}}nav button{margin-left:auto}nav button[aria-pressed=true]{background:var(--cmp);color:var(--deep)}#b{margin-top:28px;padding:4px 14px 14px;border-left:3px solid var(--cmp);background:color-mix(in srgb,var(--cmp) 7%,transparent)}#b h2{color:var(--cmp);margin-top:12px}#b h2:first-child{margin-top:8px}#b .scroll{border-color:color-mix(in srgb,var(--cmp) 45%,var(--line))}#b .g{border-color:var(--cmp)}#b .g.new{border-style:dashed}.cmp .a-label::before{content:"Setup A \00b7  "}.cmp .a-label{color:var(--bright)}
+@media print{.bar button,.controls,#b,h2,#tip,#pop,.scroll:has(.track){display:none!important}#setup{display:block}html,body{background:transparent}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}#chart{width:100%;height:auto}.scroll{overflow:visible}}.bar button{margin-left:auto}.bar button[aria-pressed=true]{background:var(--cmp);color:var(--deep)}#b{margin-top:28px;padding:4px 14px 14px;border-left:3px solid var(--cmp);background:color-mix(in srgb,var(--cmp) 7%,transparent)}#b h2{color:var(--cmp);margin-top:12px}#b h2:first-child{margin-top:8px}#b .scroll{border-color:color-mix(in srgb,var(--cmp) 45%,var(--line))}#b .g{border-color:var(--cmp)}#b .g.new{border-style:dashed}.cmp .a-label::before{content:"Setup A \00b7  "}.cmp .a-label{color:var(--bright)}
 #tip{position:fixed;pointer-events:none;background:var(--deep);color:var(--ink);border:1px solid var(--line);padding:8px 10px;border-radius:0;z-index:5;max-width:240px;font-size:12px}
-nav a[aria-current]{color:var(--deep)}
 .m{cursor:pointer;outline-offset:2px}
-#range{color:var(--bright);font-size:20px;margin-top:14px}
+#range{color:var(--bright);font-size:20px;margin:0}
 #pop{position:fixed;pointer-events:none;background:var(--deep);color:var(--ink);border:1px solid var(--line);padding:10px 12px;border-radius:0;z-index:5;white-space:nowrap}
 #pop b{display:block;font-size:22px;color:var(--bright)}
 /* Standalone page: site-matching dark background and page padding. */
@@ -67,3 +64,5 @@ main{padding:32px 24px 48px}
 html.embed{background:transparent}
 .embed main{max-width:none;padding:0 0 20px}
 .embed .feedback{display:none}
+/* A background-colored outline keeps chart numbers readable where a gridline passes behind them. */
+#chart text{paint-order:stroke;stroke:var(--panel);stroke-width:4px;stroke-linejoin:round}
